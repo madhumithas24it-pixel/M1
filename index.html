@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Odin Sign Up</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+   
+    .image-section {
+      width: 40%;
+      background-image: url("https://images.unsplash.-1503264116251-35a269479413");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      color: white;
+    }
+
+    .logo-box {
+      position: absolute;
+      top: 20%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .logo-box img {
+      width: 70px;
+      margin-right: 10px;
+    }
+
+    .logo-box h1 {
+      font-size: 64px;
+      letter-spacing: 5px;
+    }
+
+    .credit {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+    }
+
+   
+    .form-section {
+      width: 60%;
+      background-color: #f9fafb;
+      padding: 60px;
+    }
+
+    .intro-text {
+      font-size: 18px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    form {
+      background-color: white;
+      padding: 30px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    label {
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #E5E7EB;
+      border-radius: 4px;
+    }
+
+    input:focus {
+      border: 1px solid blue;
+      box-shadow: 0 0 5px rgba(0,0,255,0.3);
+      outline: none;
+    }
+
+    input:invalid {
+      border: 1px solid red;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 40px;
+      background-color: #596D48;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-text {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .login-text a {
+      color: #596D48;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="image-section">
+      <div class="logo-box">
+        <img src="data:image/png;base64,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" alt="Odin Logo">
+        <h1>ODIN</h1>
+      </div>
+
+      <div class="credit">
+        Photo by Unsplash
+      </div>
+    </div>
+
+   
+    <div class="form-section">
+      <p class="intro-text">
+        This is not a real online service! You know you need something
+        like this in your life to help you realize your deepest dreams.
+        Sign up <em>now</em> to get started.
+      </p>
+
+      <form>
+        <div class="form-grid">
+
+          <div>
+            <label>FIRST NAME</label>
+            <input type="text" required>
+          </div>
+
+          <div>
+            <label>LAST NAME</label>
+            <input type="text" required>
+          </div>
+
+          <div>
+            <label>EMAIL</label>
+            <input type="email" required>
+          </div>
+
+          <div>
+            <label>PHONE NUMBER</label>
+            <input type="tel">
+          </div>
+
+          <div>
+            <label>PASSWORD</label>
+            <input type="password" required minlength="6">
+          </div>
+
+          <div>
+            <label>CONFIRM PASSWORD</label>
+            <input type="password" required minlength="6">
+          </div>
+
+        </div>
+
+        <button>Create Account</button>
+
+        <p class="login-text">
+          Already have an account? <a href="#">Log in</a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>
